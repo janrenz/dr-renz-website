@@ -1,0 +1,57 @@
+name: Dateien auf dem Server löschen
+
+# Manuell starten (Actions → "Dateien auf dem Server löschen" → Run workflow).
+# Der normale Deploy löscht bewusst nichts; hiermit lassen sich einzelne
+# veraltete Dateien gezielt aus public_html entfernen.
+on:
+  workflow_dispatch:
+    inputs:
+      paths:
+        description: "Pfade relativ zu public_html, durch Leerzeichen getrennt (z. B. images/alt.jpg)"
+        required: true
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Pfade prüfen
+        env:
+          PATHS: ${{ inputs.paths }}
+        run: |
+          for p in $PATHS; do
+            case "$p" in
+              /*|*..*|*'*'*|*'?'*|.git*|.github*|.htaccess|index.html|impressum.html|datenschutz.html)
+                echo "::error::Nicht erlaubter Pfad: $p"; exit 1 ;;
+            esac
+            if ! printf '%s' "$p" | grep -Eq '^[A-Za-z0-9._/-]+$'; then
+              echo "::error::Ungültige Zeichen in: $p"; exit 1
+            fi
+          done
+
+      - name: lftp installieren
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+
+      - name: Dateien per SFTP löschen
+        env:
+          SFTP_HOST: ${{ secrets.SFTP_HOST }}
+          SFTP_USER: ${{ secrets.SFTP_USER }}
+          SFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
+          PATHS: ${{ inputs.paths }}
+        run: |
+          {
+            echo "set sftp:auto-confirm yes"
+            echo "set net:max-retries 3"
+            echo "set net:timeout 30"
+            echo "cd public_html"
+            for p in $PATHS; do echo "rm \"$p\""; done
+            echo "bye"
+          } > cmds.lftp
+          cat cmds.lftp
+          lftp -u "$SFTP_USER,$SFTP_PASSWORD" "sftp://$SFTP_HOST" -f cmds.lftp
