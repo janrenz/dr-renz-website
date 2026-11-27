@@ -54,4 +54,4 @@ jobs:
             echo "bye"
           } > cmds.lftp
           cat cmds.lftp
-          lftp -u "$SFTP_USER,$SFTP_PASSWORD" "sftp://$SFTP_HOST" -f cmds.lftp
+          lftp -u "$SFTP_USER,$SFTP_PASSWORD" "sftp://$SFTP_HOST" < cmds.lftp
