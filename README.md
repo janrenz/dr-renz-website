@@ -20,15 +20,11 @@ dr-renz-website/
 │   ├── Inter-Medium.ttf
 │   ├── Inter-SemiBold.ttf
 │   └── Inter-Bold.ttf
-└── images/            # Images directory
-    └── header-bg.jpg  # (TO BE ADDED: Header background image)
+└── images/            # Bilder
+    ├── drrenz-1.jpg   # Hero-Hintergrund (in css/styles.css)
+    ├── logo.jpg       # Logo und Teamfoto Dr. Renz
+    └── team-1.jpg     # Teamfoto Judith Weber
 ```
-
-## Required Images
-
-Please add the following images:
-1. **header-bg.jpg** - Header background image from the original dr-renz.net website
-2. Team member photos (optional) - Can replace the placeholder SVG icons
 
 ## Features
 
