@@ -325,7 +325,7 @@ body {
 }
 
 .vacation-notice-inner {
-    max-width: 800px;
+    max-width: 1040px;
     margin: 0 auto;
     text-align: center;
 }
@@ -375,8 +375,8 @@ body {
 .vacation-notice-details {
     background: rgba(255, 255, 255, 0.15);
     border-radius: 12px;
-    padding: 1.5rem 2rem;
-    flex: 1 1 240px;
+    padding: 1.5rem;
+    flex: 1 1 260px;
     max-width: 320px;
 }
 
@@ -1170,4 +1170,17 @@ body {
     .section-title {
         font-size: 1.75rem;
     }
+}
+/* Telefonnummern nicht umbrechen; Notruf-Links im Footer in Footer-Farbe */
+a[href^="tel:"] {
+    white-space: nowrap;
+}
+
+.footer a[href^="tel:"] {
+    color: inherit;
+    text-decoration: none;
+}
+
+.footer a[href^="tel:"]:hover {
+    text-decoration: underline;
 }

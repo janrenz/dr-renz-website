@@ -1,12 +1,19 @@
 document.addEventListener('DOMContentLoaded', function() {
-    // Hinweis nach dem 11.12.26 automatisch ausblenden
-    const vacationNotice = document.querySelector('.vacation-notice');
-    if (vacationNotice) {
-        const cutoffDate = new Date(2026, 11, 12); // 12.12.2026, 00:00 Uhr
+    // Hinweise mit data-hide-after="JJJJ-MM-TT" ab dem Folgetag (00:00 Uhr) ausblenden.
+    // Für einen neuen Urlaub reicht es, Text und Datum im HTML anzupassen.
+    document.querySelectorAll('[data-hide-after]').forEach(function(el) {
+        const parts = el.getAttribute('data-hide-after').split('-').map(Number);
+        if (parts.length !== 3 || parts.some(isNaN)) return;
+        const cutoffDate = new Date(parts[0], parts[1] - 1, parts[2] + 1);
         if (new Date() >= cutoffDate) {
-            vacationNotice.style.display = 'none';
+            el.style.display = 'none';
         }
-    }
+    });
+
+    // Jahr im Copyright aktuell halten
+    document.querySelectorAll('.current-year').forEach(function(el) {
+        el.textContent = new Date().getFullYear();
+    });
 
     const mobileToggle = document.querySelector('.mobile-toggle');
     const navMenu = document.querySelector('.nav-menu');
@@ -113,6 +120,8 @@ document.addEventListener('DOMContentLoaded', function() {
                     }
                     if (mobileToggle) {
                         mobileToggle.classList.remove('active');
+                        mobileToggle.setAttribute('aria-expanded', 'false');
+                        mobileToggle.setAttribute('aria-label', 'Menü öffnen');
                     }
                 }
             }
@@ -122,8 +131,10 @@ document.addEventListener('DOMContentLoaded', function() {
     // Mobile toggle
     if (mobileToggle && navMenu) {
         mobileToggle.addEventListener('click', function() {
-            navMenu.classList.toggle('active');
-            this.classList.toggle('active');
+            const isOpen = navMenu.classList.toggle('active');
+            this.classList.toggle('active', isOpen);
+            this.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+            this.setAttribute('aria-label', isOpen ? 'Menü schließen' : 'Menü öffnen');
         });
     }
     
