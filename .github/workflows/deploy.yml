@@ -19,7 +19,7 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Cache-Busting-Version setzen
-        run: ./update-version.sh
+        run: bash update-version.sh
 
       - name: lftp installieren
         run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
