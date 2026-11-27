@@ -1,0 +1,18 @@
+<IfModule mod_headers.c>
+    # HTML: always revalidate so content updates (like notices) show immediately
+    <FilesMatch "\.html$">
+        Header set Cache-Control "no-cache, no-store, must-revalidate"
+        Header set Pragma "no-cache"
+        Header set Expires "0"
+    </FilesMatch>
+
+    # CSS/JS/fonts are cache-busted with ?v=<timestamp> in index.html, safe to cache long
+    <FilesMatch "\.(css|js|ttf|woff|woff2)$">
+        Header set Cache-Control "public, max-age=31536000, immutable"
+    </FilesMatch>
+
+    # Images have no cache-busting, so use a short cache instead of a year
+    <FilesMatch "\.(jpg|jpeg|png|gif|svg|ico)$">
+        Header set Cache-Control "public, max-age=86400"
+    </FilesMatch>
+</IfModule>

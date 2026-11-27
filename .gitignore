@@ -1,0 +1,7 @@
+.DS_Store
+Untitled
+# Lokale Deploy-Skripte mit Klartext-Zugangsdaten – niemals committen.
+# Deployment läuft über GitHub Actions (.github/workflows/deploy.yml).
+deploy.sh
+deploy_*.sh
+remove_wordpress.sh
