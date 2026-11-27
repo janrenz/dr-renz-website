@@ -1,8 +1,8 @@
 document.addEventListener('DOMContentLoaded', function() {
-    // Hinweis nach dem 16.10.26 automatisch ausblenden
+    // Hinweis nach dem 11.12.26 automatisch ausblenden
     const vacationNotice = document.querySelector('.vacation-notice');
     if (vacationNotice) {
-        const cutoffDate = new Date(2026, 9, 17); // 17.10.2026, 00:00 Uhr
+        const cutoffDate = new Date(2026, 11, 12); // 12.12.2026, 00:00 Uhr
         if (new Date() >= cutoffDate) {
             vacationNotice.style.display = 'none';
         }
