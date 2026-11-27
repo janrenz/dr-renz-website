@@ -10,6 +10,20 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     });
 
+    // Karte erst nach Klick laden (keine Verbindung zu OpenStreetMap ohne Zustimmung)
+    document.querySelectorAll('.map-consent').forEach(function(placeholder) {
+        const button = placeholder.querySelector('.map-consent-button');
+        if (!button) return;
+        button.addEventListener('click', function() {
+            const iframe = document.createElement('iframe');
+            iframe.src = placeholder.getAttribute('data-map-src');
+            iframe.title = 'Standort der Praxis';
+            iframe.className = 'map-frame';
+            iframe.setAttribute('allowfullscreen', '');
+            placeholder.replaceWith(iframe);
+        });
+    });
+
     // Jahr im Copyright aktuell halten
     document.querySelectorAll('.current-year').forEach(function(el) {
         el.textContent = new Date().getFullYear();
